@@ -24,3 +24,9 @@
 ### Starten van site
 
 `flask --app hello run --debug`
+
+## AI gebruik
+
+### Links
+
+- [https://share.gemini.google/IE5cLpijCZO8](https://share.gemini.google/IE5cLpijCZO8)
