@@ -34,4 +34,3 @@ def fetch_all_plants():
     json.dump(plants, open('plants/index.json', 'w'))
 
     save_run_timestamp()
-

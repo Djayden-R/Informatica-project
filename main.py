@@ -23,6 +23,7 @@ db.init_app(app)
 class PlantCare(db.Model):
     id: Mapped[str] = mapped_column(primary_key=True, unique=True)
     name: Mapped[str] = mapped_column()
+    description: Mapped[str] = mapped_column(nullable=True)
     image_path: Mapped[str] = mapped_column(nullable=True)
 
 
@@ -63,8 +64,20 @@ def update_db(tries=3):
                 print(file_path)
             except FileNotFoundError:
                 continue
-            plant = PlantCare(
-                id=plant_info['id'], name=plant_info['commonName'], image_path=plant_info.get('featuredImage', None))  # pyright: ignore[reportCallIssue]
+
+            print(plant_info.keys())
+            plant = PlantCare()
+            plant.id = plant_info['id']
+            plant.name = plant_info['commonName']
+
+            plant.description = plant_info.get('summary', None)
+            if plant.description is None:
+                plant.description = plant_info.get('shortDesc', None)
+
+            plant.image_path = plant_info.get('heroImage', None)
+            if plant.image_path is None:
+                plant.image_path = plant_info.get('featuredImage', None)
+
             db.session.merge(plant)
         db.session.commit()
 
@@ -83,7 +96,7 @@ def plants():
 
 @app.route("/")
 def home():
-    plants = PlantCare.query.order_by(PlantCare.id.asc()).limit(2).all()
+    plants = PlantCare.query.order_by(PlantCare.id.asc()).limit(4).all()
     return render_template('home.html', plants=plants)
 
 
