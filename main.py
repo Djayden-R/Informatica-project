@@ -65,7 +65,6 @@ def update_db(tries=3):
             except FileNotFoundError:
                 continue
 
-            print(plant_info.keys())
             plant = PlantCare()
             plant.id = plant_info['id']
             plant.name = plant_info['commonName']
