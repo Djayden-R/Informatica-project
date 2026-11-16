@@ -158,3 +158,12 @@ h1{
     font-size: large;
     font-weight: 600;
 }
+
+.information_image{
+    float: left;
+    width: auto;
+    height: auto;
+    max-width: min(45%, 360px);
+    max-height: 360px;
+    margin: 20px 20px 12px 20px;
+}

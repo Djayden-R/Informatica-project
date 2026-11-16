@@ -70,24 +70,26 @@ def update_db(tries=3):
 
 
 @app.route("/plant/<string:id>")
-def user_detail(id):
+def plant_info(id):
     plant = db.get_or_404(PlantCare, id)
     return render_template("plant.html", plant=plant)
 
 
 @app.route("/plants")
 def plants():
-    return render_template('plants.html', plants=[])
+    plants = PlantCare.query.order_by(PlantCare.id.asc()).all()
+    return render_template('plants.html', plants=plants)
 
 
 @app.route("/")
 def home():
-    return render_template('home.html', test="HBV")
+    plants = PlantCare.query.order_by(PlantCare.id.asc()).limit(2).all()
+    return render_template('home.html', plants=plants)
 
 
 @app.route("/settings")
 def settings():
-    return render_template('settings.html', test="HBV")
+    return render_template('settings.html')
 
 
 def main():
